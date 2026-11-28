@@ -25,8 +25,20 @@ namespace {
         }
 
         // Bundled directory: resources/icons/icon/<icon-name>/...
-        const fs::path source = (Mod::get()->getResourcesDir() / "icons" / "icon").toStdPath();
-        const fs::path destination = (moreIcons->getConfigDir() / "icon").toStdPath();
+        auto sourceResult = (Mod::get()->getResourcesDir() / "icons" / "icon").toStdPath();
+        if (!sourceResult) {
+            error = "Could not convert the bundled icon path";
+            return false;
+        }
+
+        auto destinationResult = (moreIcons->getConfigDir() / "icon").toStdPath();
+        if (!destinationResult) {
+            error = "Could not convert the More Icons config path";
+            return false;
+        }
+
+        const fs::path source = sourceResult.unwrap();
+        const fs::path destination = destinationResult.unwrap();
         std::error_code ec;
 
         if (!fs::exists(source, ec) || ec) {
