@@ -31,3 +31,8 @@ The individual PNG parts are stored compactly in `.github/neonorbit-assets.zip.b
 ## Local build
 
 Install Geode CLI and the SDK for v6.0.0, restore the PNGs with `python .github/prepare_icons.py`, then run `build.bat` from a Windows terminal. The GitHub Actions workflow is the easiest way to produce a clean Windows build.
+
+
+## Build status
+
+Every commit to `main` triggers the Windows Geode build workflow. Check the Actions tab for the `NeonOrbit-Icons-Windows` artifact.
