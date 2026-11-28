@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Restore Neon Orbit's More Icons PNG files from the compact asset archive."""
+"""Restore Neon Orbit's More Icons PNG files from split base64 asset chunks."""
 from __future__ import annotations
 
 import base64
@@ -7,13 +7,16 @@ import io
 import zipfile
 from pathlib import Path
 
-ARCHIVE_B64 = Path(__file__).with_name("neonorbit-assets.zip.b64")
+HERE = Path(__file__).resolve().parent
 DEST = Path("resources/icons/icon")
 ICON_NAMES = ("astra", "circuit", "crystal", "volt", "orbit", "mecha")
 
 
 def main() -> None:
-    encoded = ARCHIVE_B64.read_text(encoding="ascii").strip()
+    chunks = sorted(HERE.glob("neonorbit-assets-*.b64"))
+    if not chunks:
+        raise RuntimeError("No Neon Orbit asset chunks were found")
+    encoded = "".join(path.read_text(encoding="ascii").strip() for path in chunks)
     raw = base64.b64decode(encoded, validate=True)
 
     with zipfile.ZipFile(io.BytesIO(raw)) as archive:
