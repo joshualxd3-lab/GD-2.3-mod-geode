@@ -1,5 +1,6 @@
 #include <Geode/Geode.hpp>
 #include <Geode/ui/Notification.hpp>
+#include <asp/fs/std.hpp>
 
 #include <filesystem>
 #include <system_error>
@@ -24,8 +25,8 @@ namespace {
         }
 
         // Bundled directory: resources/icons/icon/<icon-name>/...
-        const fs::path source = Mod::get()->getResourcesDir() / "icons" / "icon";
-        const fs::path destination = moreIcons->getConfigDir() / "icon";
+        const fs::path source = (Mod::get()->getResourcesDir() / "icons" / "icon").toStdPath();
+        const fs::path destination = (moreIcons->getConfigDir() / "icon").toStdPath();
         std::error_code ec;
 
         if (!fs::exists(source, ec) || ec) {
