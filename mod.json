@@ -1,0 +1,26 @@
+{
+  "geode": "v6.0.0",
+  "gd": {
+    "win": "2.2091"
+  },
+  "id": "neonorbit.icons",
+  "name": "Neon Orbit Icons",
+  "version": "v1.0.0",
+  "developer": "Neon Orbit",
+  "description": "Adds six original neon cube icons to More Icons.",
+  "links": {
+    "source": "https://github.com/joshualxd3-lab/GD-2.3-mod-geode"
+  },
+  "dependencies": {
+    "hiimjustin000.more_icons": {
+      "version": ">=v2.1.0",
+      "required": false
+    }
+  },
+  "resources": {
+    "files": [
+      "resources/icons/**"
+    ]
+  },
+  "tags": ["content", "customization"]
+}
